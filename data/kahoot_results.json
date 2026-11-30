@@ -3,8 +3,8 @@
  "games": [
   {
    "id": "room",
-   "title": "Day 1, Who is in the room? (both trainers)",
-   "trainer": "Tim Lorenz and Lampros Konstantellos",
+   "title": "Day 1, Who is in the room?",
+   "trainer": "Lampros Konstantellos and Tim Lorenz",
    "type": "poll",
    "players": 37,
    "questions": [
@@ -802,7 +802,7 @@
        "correct": false
       },
       {
-       "text": "Too many imports from its neighbours",
+       "text": "Too many imports from its neighbors",
        "count": 3,
        "correct": false
       }
