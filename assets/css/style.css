@@ -110,6 +110,8 @@ li { margin-bottom: 6px; }
 .eyebrow span { white-space: nowrap; }
 p.question { font-size: 20px; font-weight: 700; margin: 0 0 4px; max-width: none; }
 p.question.small { font-size: 17px; margin-bottom: 12px; }
+.about-text { margin: 10px 0 0; }
+.nw { white-space: nowrap; }
 
 main section { padding: 40px 0; border-bottom: 1px solid var(--line); }
 main section:last-child { border-bottom: 0; }

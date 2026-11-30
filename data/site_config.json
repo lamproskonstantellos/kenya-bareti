@@ -59,7 +59,9 @@
   "miro_password": "bareti-2026",
   "show_miro_password": true,
   "investment_simulation": "",
-  "household_energy_lab": ""
+  "household_energy_lab": "",
+  "edugrid": "https://edu-grid.org/",
+  "edugrid_contact": "https://edu-grid.org/contact/"
  },
  "tum_open_source_tools": {
   "intro": "Open-source tools of the Chair of Renewable and Sustainable Energy Systems (ENS) at the Technical University of Munich (TUM). All of them are free to use.",
@@ -139,6 +141,10 @@
   {
    "session": "Session 2: Integration of Renewable Energy",
    "file": "slides/BARETI_Module1_Session2_Integration_of_Renewable_Energy_Lorenz.pdf"
+  },
+  {
+   "session": "EduGrid: Teaching materials for renewable energy",
+   "file": "slides/BARETI_Module1_EduGrid_Konstantellos_Lorenz.pdf"
   },
   {
    "session": "Session 3: Energy Modelling at Household Level",

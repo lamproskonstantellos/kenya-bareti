@@ -44,7 +44,7 @@ If "Delete directory" does not appear, open each of the three files in the folde
 3. Select everything inside the folder `kenya-bareti` (Cmd+A) and drag it into the browser window. Drag the content, not the folder itself.
 4. Wait until all files are listed, then select "Commit changes".
 
-GitHub replaces every file that changed and adds the new folder `slides`. The site has 29 files, so one upload is enough. The limit is 100 files at a time and 25 MB per file.
+GitHub replaces every file that changed and adds the new folder `slides`. The site has 30 files, so one upload is enough. The limit is 100 files at a time and 25 MB per file.
 
 ### A3. Check
 
@@ -97,6 +97,7 @@ The names are:
 BARETI_Module1_Introduction_Konstantellos_Lorenz.pdf
 BARETI_Module1_Session1_Integrated_Energy_Planning_Konstantellos.pdf
 BARETI_Module1_Session2_Integration_of_Renewable_Energy_Lorenz.pdf
+BARETI_Module1_EduGrid_Konstantellos_Lorenz.pdf
 BARETI_Module1_Session3_Energy_Modelling_Household_Level_Lorenz.pdf
 BARETI_Module1_Session4_Energy_Modelling_National_Scale_Konstantellos.pdf
 ```
@@ -139,6 +140,15 @@ The password then still stands in the two data files. To take it out, also empty
 
 Each tool in `"tum_open_source_tools"` has a line `"use_it_for"` and a list `"tags"`. The page Tools shows them at the top of each card. The tool urbs also has `"web_interface"` with the address of webURBS.
 
+### The links to EduGrid
+
+```
+  "edugrid": "https://edu-grid.org/",
+  "edugrid_contact": "https://edu-grid.org/contact/"
+```
+
+The overview and the block "EduGrid" on the page Sessions use these two addresses.
+
 ### The two lines at the bottom of each page
 
 ```
@@ -148,9 +158,10 @@ Each tool in `"tum_open_source_tools"` has a line `"use_it_for"` and a list `"ta
 
 ## Check list after publishing
 
-- [ ] The address https://lamproskonstantellos.github.io/kenya-bareti/ opens the overview with the group photo and five session cards.
+- [ ] The address https://lamproskonstantellos.github.io/kenya-bareti/ opens the overview with the group photo, five session cards and the two cards "Tools" and "EduGrid".
 - [ ] The menu has five entries: Overview, Sessions, Tools, Agenda, Team.
 - [ ] On the page Sessions every button "Open the PDF" opens the slides of that session.
+- [ ] The block "EduGrid" after Session 2 opens its slides, the site edu-grid.org and its contact page.
 - [ ] A Kahoot row opens with "Show" and shows one chart per question.
 - [ ] In Session 4 the row "Miro" shows the button to the board, the password and the notes of the tables.
 - [ ] The links on the page Tools work: the five repositories, webURBS and the Kenya Power Planning Lab.
