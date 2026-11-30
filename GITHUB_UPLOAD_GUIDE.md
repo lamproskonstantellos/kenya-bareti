@@ -18,7 +18,12 @@ Three pages and one folder are gone:
 - `miro-and-lab.html`
 - the folder `downloads` (the old slide files and the agenda)
 
-For each of the three pages:
+Two slide files have a new name ("Modelling" with two l, as in the slides). If the folder `slides` in the repository holds the two files below, delete them as well. They are the old versions:
+
+- `slides/BARETI_Module1_Session3_Energy_Modeling_Household_Level_Lorenz.pdf`
+- `slides/BARETI_Module1_Session4_Energy_Modeling_National_Scale_Konstantellos.pdf`
+
+For each of these files:
 
 1. Open the file in the repository.
 2. Select the three dots at the top right of the file, then "Delete file".
@@ -45,7 +50,7 @@ GitHub replaces every file that changed and adds the new folder `slides`. The si
 
 GitHub builds the site again by itself. This takes about one minute. Then open the site and reload with Cmd+Shift+R. The check list is at the end of this guide.
 
-With git, A1 and A2 are four commands. Copy the content of the new folder over your local copy of the repository first, and delete the three old pages and the folder `downloads` there.
+With git, A1 and A2 are four commands. Copy the content of the new folder over your local copy of the repository first, and delete the old files of A1 there.
 
 ```
 git add -A
@@ -92,8 +97,8 @@ The names are:
 BARETI_Module1_Introduction_Konstantellos_Lorenz.pdf
 BARETI_Module1_Session1_Integrated_Energy_Planning_Konstantellos.pdf
 BARETI_Module1_Session2_Integration_of_Renewable_Energy_Lorenz.pdf
-BARETI_Module1_Session3_Energy_Modeling_Household_Level_Lorenz.pdf
-BARETI_Module1_Session4_Energy_Modeling_National_Scale_Konstantellos.pdf
+BARETI_Module1_Session3_Energy_Modelling_Household_Level_Lorenz.pdf
+BARETI_Module1_Session4_Energy_Modelling_National_Scale_Konstantellos.pdf
 ```
 
 ### The web apps of Tim Lorenz
@@ -116,7 +121,7 @@ The page Tools then shows a link in the card of each app.
 
 ### The password of the Miro board
 
-Session 4 shows the link and the password of the board. To hide the password, change the line
+Session 4 shows a button to the board and the password. To hide the password, change the line
 
 ```
   "show_miro_password": true,
@@ -132,12 +137,13 @@ The password then still stands in the two data files. To take it out, also empty
 
 ### The text of the open-source tools
 
-Each tool in `"tum_open_source_tools"` has a line `"use_it_for"` and a list `"tags"`. The page Tools shows them at the top of each card.
+Each tool in `"tum_open_source_tools"` has a line `"use_it_for"` and a list `"tags"`. The page Tools shows them at the top of each card. The tool urbs also has `"web_interface"` with the address of webURBS.
 
-### The date in the footer
+### The two lines at the bottom of each page
 
 ```
-  "last_update": "2026-11-30",
+  "footer_note": "Made by the trainers for the participants. Not an official website of bbw, AHK or TUM.",
+  "disclaimer": "The material is for training, comes without guarantee and is not a basis for decisions. Please ask the trainers before you reuse it."
 ```
 
 ## Check list after publishing
@@ -146,8 +152,9 @@ Each tool in `"tum_open_source_tools"` has a line `"use_it_for"` and a list `"ta
 - [ ] The menu has five entries: Overview, Sessions, Tools, Agenda, Team.
 - [ ] On the page Sessions every button "Open the PDF" opens the slides of that session.
 - [ ] A Kahoot row opens with "Show" and shows one chart per question.
-- [ ] In Session 4 the row "Miro" shows the link, the password and the notes of the tables.
-- [ ] The links on the page Tools work: the five repositories and the Kenya Power Planning Lab.
-- [ ] The links on the page Team work: e-mail, LinkedIn and website.
+- [ ] In Session 4 the row "Miro" shows the button to the board, the password and the notes of the tables.
+- [ ] The links on the page Tools work: the five repositories, webURBS and the Kenya Power Planning Lab.
+- [ ] The links on the page Team work: e-mail, LinkedIn and the profile at TUM.
+- [ ] A link to another site and a link to a PDF open in a new tab.
 - [ ] The old addresses `downloads.html`, `kahoot.html` and `miro-and-lab.html` show the page "Page not found".
 - [ ] The site looks right on a phone.

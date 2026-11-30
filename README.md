@@ -4,7 +4,7 @@ A small static website for the participants of the training "BARETI Module 1: Su
 
 Published site: https://lamproskonstantellos.github.io/kenya-bareti/
 
-The site was made by the two trainers, Lampros Konstantellos and Tim Lorenz of the Technical University of Munich (TUM). It is not an official website of the organizers (bbw international and AHK Eastern Africa).
+The site was made by the two trainers, Lampros Konstantellos and Tim Lorenz of the Technical University of Munich (TUM). It is not an official website of bbw international, AHK Eastern Africa or TUM.
 
 ## Structure
 

@@ -11,14 +11,14 @@ window.BARETI_DATA.config = {
   "title": "BARETI Module 1: Sustainable Energy Planning Training",
   "place": "Ibis Hotel, Nairobi, Kenya",
   "dates": "10 to 11 November 2026",
-  "repository_name": "kenya-bareti",
-  "last_update": "2026-11-30",
-  "footer_note": "Made by the trainers for the participants. Not an official website of the organizers.",
-  "program": "BARETI Kenya – Bavarian Renewable Energy Training Initiative",
-  "organizers": [
+  "programme": "BARETI Kenya – Bavarian Renewable Energy Training Initiative",
+  "organisers": [
    "bbw international, the international division of Bildungswerk der Bayerischen Wirtschaft (bbw) gGmbH",
    "Delegation of German Industry and Commerce for Eastern Africa (AHK Eastern Africa)"
-  ]
+  ],
+  "repository_name": "kenya-bareti",
+  "footer_note": "Made by the trainers for the participants. Not an official website of bbw, AHK or TUM.",
+  "disclaimer": "The material is for training, comes without guarantee and is not a basis for decisions. Please ask the trainers before you reuse it."
  },
  "trainers": [
   {
@@ -27,7 +27,7 @@ window.BARETI_DATA.config = {
    "sessions": [
     "Introduction, with Tim Lorenz",
     "Session 1: Fundamentals and Methods of Integrated Energy Planning",
-    "Session 4: Energy Modeling at National Scale"
+    "Session 4: Energy Modelling at National Scale"
    ],
    "portrait": "Portrait_Lampros_Konstantellos.png",
    "email": "lampros.konstantellos@tum.de",
@@ -36,7 +36,8 @@ window.BARETI_DATA.config = {
    "lines": [
     "Research Associate and doctoral candidate, Technical University of Munich (TUM)",
     "M.Eng. Electrical and Computer Engineering, University of Patras"
-   ]
+   ],
+   "website_label": "Profile at TUM"
   },
   {
    "name": "Tim Lorenz",
@@ -44,7 +45,7 @@ window.BARETI_DATA.config = {
    "sessions": [
     "Introduction, with Lampros Konstantellos",
     "Session 2: Integration of Renewable Energy",
-    "Session 3: Energy Modeling at Household Level"
+    "Session 3: Energy Modelling at Household Level"
    ],
    "portrait": "Portrait_Tim_Lorenz.jpg",
    "email": "ti.lorenz@tum.de",
@@ -70,18 +71,23 @@ window.BARETI_DATA.config = {
  },
  "tum_open_source_tools": {
   "intro": "Open-source tools of the Chair of Renewable and Sustainable Energy Systems (ENS) at the Technical University of Munich (TUM). All of them are free to use.",
+  "organisation": "https://github.com/tum-ens",
   "tools": [
    {
     "name": "urbs",
     "url": "https://github.com/tum-ens/urbs",
     "license": "GNU General Public License v3 or later",
-    "in_the_training": "The optimization behind the household energy lab of Day 2 (through its web interface webURBS). Named on the slide of free tools on Day 2.",
-    "description": "A linear optimization model for distributed energy systems. It plans capacity expansion and unit commitment and finds the system with the lowest cost that meets given demand time series, for electricity and other commodities. It works with hourly time steps by default and has a focus on the sizing and use of storage. It is written in Python on Pandas and Pyomo.",
+    "in_the_training": "The optimisation behind the household energy lab of Day 2 (through its web interface webURBS). Named on the slide of free tools on Day 2.",
+    "description": "A linear optimisation model for distributed energy systems. It plans capacity expansion and unit commitment and finds the system with the lowest cost that meets given demand time series, for electricity and other commodities. It works with hourly time steps by default and has a focus on the sizing and use of storage. It is written in Python on Pandas and Pyomo.",
     "tags": [
      "Household model",
      "National model"
     ],
-    "use_it_for": "Find the system with the lowest cost for a given demand: which plants and storage to build and how to run them, hour by hour. In Session 3 it sized photovoltaics (PV) and a battery for one home. The same model is used for larger systems, from neighborhoods to continents."
+    "use_it_for": "Find the system with the lowest cost for a given demand: which plants and storage to build and how to run them, hour by hour. In Session 3 it sized photovoltaics (PV) and a battery for one home. The same model is used for larger systems, from neighbourhoods to continents.",
+    "web_interface": {
+     "name": "webURBS",
+     "url": "https://www.urbs-energymodel.com/"
+    }
    },
    {
     "name": "pyGRETA",
@@ -110,7 +116,7 @@ window.BARETI_DATA.config = {
     "url": "https://github.com/tum-ens/InfDB",
     "license": "Apache License 2.0",
     "in_the_training": "",
-    "description": "A modular data and tool infrastructure for energy and infrastructure modeling. It runs in containers, imports open datasets by configuration into a PostgreSQL and PostGIS database and gives tools one standard way to reach the data. It is meant for energy system modeling, municipal heat and infrastructure planning, and geospatial analysis.",
+    "description": "A modular data and tool infrastructure for energy and infrastructure modelling. It runs in containers, imports open datasets by configuration into a PostgreSQL and PostGIS database and gives tools one standard way to reach the data. It is meant for energy system modelling, municipal heat and infrastructure planning, and geospatial analysis.",
     "tags": [
      "Data"
     ],
@@ -119,7 +125,7 @@ window.BARETI_DATA.config = {
    {
     "name": "SurroGrid",
     "url": "https://github.com/tum-ens/SurroGrid",
-    "license": "See the license files in the repository",
+    "license": "See the licence files in the repository",
     "in_the_training": "",
     "description": "A deep learning surrogate model that predicts the net demand at the transformer of low-voltage grids. One workflow (GridExpand) creates simulation data for many grids with urbs and power flow calculations. A second workflow (GridForecast) trains neural networks on these data as fast forecasters. It was developed for German low-voltage grids.",
     "tags": [
@@ -127,8 +133,7 @@ window.BARETI_DATA.config = {
     ],
     "use_it_for": "Predict the net demand at the transformer of a low-voltage grid quickly, without a full simulation. It was developed for German low-voltage grids."
    }
-  ],
-  "organization": "https://github.com/tum-ens"
+  ]
  },
  "slides": [
   {
@@ -144,12 +149,12 @@ window.BARETI_DATA.config = {
    "file": "slides/BARETI_Module1_Session2_Integration_of_Renewable_Energy_Lorenz.pdf"
   },
   {
-   "session": "Session 3: Energy Modeling at Household Level",
-   "file": "slides/BARETI_Module1_Session3_Energy_Modeling_Household_Level_Lorenz.pdf"
+   "session": "Session 3: Energy Modelling at Household Level",
+   "file": "slides/BARETI_Module1_Session3_Energy_Modelling_Household_Level_Lorenz.pdf"
   },
   {
-   "session": "Session 4: Energy Modeling at National Scale",
-   "file": "slides/BARETI_Module1_Session4_Energy_Modeling_National_Scale_Konstantellos.pdf"
+   "session": "Session 4: Energy Modelling at National Scale",
+   "file": "slides/BARETI_Module1_Session4_Energy_Modelling_National_Scale_Konstantellos.pdf"
   }
  ]
 };
@@ -179,7 +184,7 @@ window.BARETI_DATA.tables = {
     [
      "Losses",
      "7",
-     "Illegal connections, Vandalism, Poor load balancing within the feeders, moderate, Load center far from generation sites, Visibility, Grid Stability"
+     "Illegal connections, Vandalism, Poor load balancing within the feeders, moderate, Load centre far from generation sites, Visibility, Grid Stability"
     ],
     [
      "Access",
@@ -1279,7 +1284,7 @@ window.BARETI_DATA.kahoot = {
        "correct": false
       },
       {
-       "text": "Too many imports from its neighbors",
+       "text": "Too many imports from its neighbours",
        "count": 3,
        "correct": false
       }

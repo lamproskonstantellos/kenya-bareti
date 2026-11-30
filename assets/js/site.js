@@ -9,12 +9,25 @@
 
   var DATA = window.BARETI_DATA || {};
   var RED = '#E20031';
-  var GRAY = '#68737E';
+  var GREY = '#68737E';
 
   /* ---------- small helpers ---------- */
 
+  /* a number stays on one line with its unit or its name: "Day 1", "USD 10 billion", "900 MW" */
+  function bind(s) {
+    s = String(s)
+      .replace(/\b(Day|Session|Quiz|Table|Tables|Module|Plan|USD|EUR|KES) (\d)/g, '$1\u00A0$2')
+      .replace(/(\d) (MW|GW|kW|kWh|MWh|GWh|TWh|kV|km|bn|billion|million|hours|years|players|questions|answers|notes)\b/g, '$1\u00A0$2');
+    /* the last word of a text never stands alone on its line */
+    var w = s.split(' ');
+    var n = w.length;
+    if (n >= 4 && w[n - 1].length <= 12 && w[n - 1].length + w[n - 2].length <= 22 && s.indexOf('://') < 0) {
+      s = w.slice(0, n - 1).join(' ') + '\u00A0' + w[n - 1];
+    }
+    return s;
+  }
   function esc(s) {
-    return String(s == null ? '' : s)
+    return bind(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -37,12 +50,6 @@
   }
   function toNum(s) { return parseFloat(String(s).replace(/,/g, '').replace('+', '')); }
   function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
-  function longDate(iso) {
-    var m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    var p = String(iso || '').split('-');
-    if (p.length !== 3) { return iso || ''; }
-    return parseInt(p[2], 10) + ' ' + m[parseInt(p[1], 10) - 1] + ' ' + p[0];
-  }
   function bare(url) { return String(url).replace(/^[a-z]+:\/\/(www\.)?/, '').replace(/\/$/, ''); }
 
   /* ---------- data: on a web server the JSON files are the source ---------- */
@@ -93,7 +100,7 @@
       });
       y += 6;
       var w = r.value > 0 ? Math.max(3, Math.round(barMax * r.value / max)) : 0;
-      out += '<rect x="0" y="' + y + '" width="' + Math.max(w, 1) + '" height="16" fill="' + (r.hi ? RED : GRAY) + '"></rect>';
+      out += '<rect x="0" y="' + y + '" width="' + Math.max(w, 1) + '" height="16" fill="' + (r.hi ? RED : GREY) + '"></rect>';
       out += '<text x="' + (w + 8) + '" y="' + (y + 13) + '" font-size="14" font-weight="bold">' + esc(r.text || String(r.value)) + '</text>';
       y += 16 + 12;
       alt.push(label + ': ' + (r.text || r.value));
@@ -155,7 +162,7 @@
     } else {
       text += ', no correct answer';
     }
-    sub.textContent = text;
+    sub.textContent = bind(text);
   }
 
   /* ---------- lab and Miro, from the tables of the report ---------- */
@@ -167,7 +174,7 @@
     var cost = t.header.indexOf('Yearly cost');
     var title = 'Yearly cost of the nine plans and of the plan of the model, in USD billion';
     el.className = 'chart';
-    el.innerHTML = '<h4>' + esc(title) + '</h4><p class="meta">Sorted by yearly cost. The lowest cost is at the top.</p><div class="plot"></div>';
+    el.innerHTML = '<h4>' + esc(title) + '</h4><p class="meta">' + esc('Sorted by yearly cost. The lowest cost is at the top.') + '</p><div class="plot"></div>';
     addChart(el.querySelector('.plot'), function () {
       return t.rows.map(function (r) {
         var model = r[0] === 'Model';
@@ -220,7 +227,7 @@
   function renderDataCards(el) {
     var t = table(el.getAttribute('data-datacards'));
     if (!t) { return; }
-    var html = '<ul class="cards c4 flat">';
+    var html = '<ul class="cards c4 flat rows2">';
     t.rows.forEach(function (r) {
       html += '<li class="card"><h4>' + esc(r[0]) + '</h4><dl><dt>' + esc(t.header[1]) + '</dt><dd>' + esc(r[1]) + '</dd><dt>' +
         esc(t.header[2]) + '</dt><dd>' + esc(r[2]) + '</dd></dl></li>';
@@ -234,7 +241,7 @@
     all('[data-text]').forEach(function (el) {
       var v = cfg(el.getAttribute('data-text'));
       if (v == null || v === '') { return; }
-      el.textContent = el.hasAttribute('data-date') ? longDate(v) : v;
+      el.textContent = bind(v);
     });
     all('[data-href]').forEach(function (el) {
       var v = cfg(el.getAttribute('data-href'));
@@ -246,10 +253,10 @@
     all('[data-if-filled]').forEach(function (el) { el.hidden = !cfg(el.getAttribute('data-if-filled')); });
     all('[data-if-empty]').forEach(function (el) { el.hidden = !!cfg(el.getAttribute('data-if-empty')); });
     all('[data-if-true]').forEach(function (el) { el.hidden = cfg(el.getAttribute('data-if-true')) !== true; });
-    var names = (cfg('trainers') || []).map(function (t) { return t.name; });
+    var names = (cfg('trainers') || []).map(function (t) { return t.name.replace(/ /g, '\u00A0'); });
     all('[data-trainer-names]').forEach(function (el) { if (names.length) { el.textContent = names.join(' and '); } });
-    all('[data-organizers]').forEach(function (el) {
-      var o = cfg('site.organizers') || [];
+    all('[data-organisers]').forEach(function (el) {
+      var o = cfg('site.organisers') || [];
       if (o.length) { el.innerHTML = o.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
     });
   }
@@ -262,14 +269,16 @@
       var slug = t.name.toLowerCase().replace(/[^a-z]+/g, '-');
       var lines = (t.lines && t.lines.length) ? t.lines : [t.role];
       var html = '<div class="person"><img src="assets/img/portrait-' + esc(slug) + '.jpg" width="180" height="180" alt="Portrait of ' + esc(t.name) + '">' +
-        '<div><h3>' + esc(t.name) + '</h3><ul class="lines">' + lines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><dl>';
+        '<div><h3>' + esc(t.name) + '</h3><ul class="lines">' + lines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
       if (t.sessions && t.sessions.length) {
-        html += '<dt>Sessions</dt><dd><ul class="sess">' + t.sessions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></dd>';
+        html += '<h4>Sessions</h4><ul class="sess">' + t.sessions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
       }
-      if (t.email) { html += '<dt>E-mail</dt><dd><a href="mailto:' + esc(t.email) + '">' + esc(t.email) + '</a></dd>'; }
-      if (t.linkedin) { html += '<dt>LinkedIn</dt><dd><a href="' + esc(t.linkedin) + '" rel="noopener">' + esc(bare(t.linkedin)) + '</a></dd>'; }
-      if (t.website) { html += '<dt>Website</dt><dd><a href="' + esc(t.website) + '" rel="noopener">' + esc(bare(t.website)) + '</a></dd>'; }
-      el.innerHTML = html + '</dl></div></div>';
+      var contact = '';
+      if (t.email) { contact += '<li><a href="mailto:' + esc(t.email) + '">' + esc(t.email) + '</a></li>'; }
+      if (t.linkedin) { contact += '<li><a href="' + esc(t.linkedin) + '" rel="noopener">LinkedIn</a></li>'; }
+      if (t.website) { contact += '<li><a href="' + esc(t.website) + '" rel="noopener">' + esc(t.website_label || 'Website') + '</a></li>'; }
+      if (contact) { html += '<h4>Contact</h4><ul class="contact">' + contact + '</ul>'; }
+      el.innerHTML = html + '</div></div>';
     });
   }
 
@@ -284,18 +293,29 @@
         html += '<ul class="chips">' + x.tags.map(function (g) { return '<li class="chip">' + esc(g) + '</li>'; }).join('') + '</ul>';
       }
       if (x.use_it_for) { html += '<p class="use"><strong>Use it to</strong> ' + esc(x.use_it_for.charAt(0).toLowerCase() + x.use_it_for.slice(1)) + '</p>'; }
-      html += '<details class="about"><summary>What it is</summary><p>' + esc(x.description) + '</p><p>License: ' + esc(x.license) + '</p></details>';
-      html += '<p class="more">' + (x.url ? '<a href="' + esc(x.url) + '" rel="noopener">Repository of ' + esc(x.name) + '</a>' : '');
+      html += '<details class="about"><summary>What it is</summary><p>' + esc(x.description) + '</p><p>Licence: ' + esc(x.license) + '</p></details>';
+      html += '<p class="more">';
       if (x.web_interface && x.web_interface.url) {
         html += '<a href="' + esc(x.web_interface.url) + '" rel="noopener">' + esc(x.web_interface.name) + ', its web interface</a>';
       }
-      html += '</p></li>';
+      html += (x.url ? '<a href="' + esc(x.url) + '" rel="noopener">Repository of ' + esc(x.name) + '</a>' : '') + '</p></li>';
     });
     html += '</ul>';
-    if (t.organization) {
-      html += '<p class="note" style="margin-top:16px">All repositories of the chair: <a href="' + esc(t.organization) + '" rel="noopener">' + esc(bare(t.organization)) + '</a></p>';
+    if (t.organisation) {
+      html += '<p class="note" style="margin-top:16px">All repositories of the chair: <a href="' + esc(t.organisation) + '" rel="noopener">' + esc(bare(t.organisation)) + '</a></p>';
     }
     el.innerHTML = html;
+  }
+
+  /* every link that leaves the site, and every PDF, opens in a new tab */
+  function newTabs() {
+    all('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (/^[a-z]+:\/\//i.test(h) || /\.pdf$/i.test(h)) {
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
+      }
+    });
   }
 
   /* ---------- folding rows and the lightbox ---------- */
@@ -348,6 +368,7 @@
     all('[data-datacards]').forEach(renderDataCards);
     all('[data-tum-tools]').forEach(renderTumTools);
     renderTrainers();
+    newTabs();
     setupFolds();
     setupLightbox();
     var timer = null;
